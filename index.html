@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flores Amarillas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(to bottom, #fff8e1, #ffecb3);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            cursor: pointer;
+            padding: 20px;
+            touch-action: manipulation;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            z-index: 10;
+            width: 100%;
+        }
+
+        h1 {
+            color: #f57f17;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            word-wrap: break-word;
+        }
+
+        .subtitle {
+            color: #f9a825;
+            font-size: 1.1rem;
+            font-style: italic;
+            padding: 0 10px;
+        }
+
+        .flower-bouquet {
+            width: 250px;
+            height: 330px;
+            background: url('imagenes/imagenes-rosas-amarillas.gif') center/contain no-repeat;
+            margin: 15px auto;
+            z-index: 10;
+            filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.2));
+            transition: transform 0.3s;
+        }
+
+        .flower-bouquet:hover {
+            transform: scale(1.05);
+        }
+
+        .letter-icon {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            width: 50px;
+            height: 50px;
+            background: #fdd835;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.3s;
+        }
+
+        .letter-icon:hover {
+            transform: scale(1.1);
+            background: #fbc02d;
+        }
+
+        .letter-icon svg {
+            width: 30px;
+            height: 30px;
+            fill: #fff;
+        }
+
+        .letter-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .letter-content {
+            background: #fff8e1;
+            padding: 30px 20px;
+            border-radius: 12px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            position: relative;
+            border: 10px solid transparent;
+            border-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40"><rect x="0" y="0" width="40" height="40" fill="%23fdd835" stroke="%23f57f17" stroke-width="2"/></svg>') 30 round;
+            animation: borderGlow 3s infinite alternate;
+        }
+
+        @keyframes borderGlow {
+            0% { box-shadow: 0 0 15px rgba(245, 127, 23, 0.5); }
+            100% { box-shadow: 0 0 25px rgba(245, 127, 23, 0.8); }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            font-size: 22px;
+            cursor: pointer;
+            color: #f57f17;
+            background: #fff8e1;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 101;
+        }
+
+        .letter-text {
+            color: #5d4037;
+            line-height: 1.6;
+            font-size: 1rem;
+            text-align: justify;
+            position: relative;
+        }
+
+        .letter-text::first-letter {
+            font-size: 2.2rem;
+            color: #f57f17;
+            font-weight: bold;
+            float: left;
+            margin-right: 5px;
+            line-height: 1;
+        }
+
+        .letter-text p {
+            margin-bottom: 12px;
+        }
+
+        .signature {
+            text-align: right;
+            font-style: italic;
+            margin-top: 15px;
+            color: #f57f17;
+            font-weight: bold;
+        }
+
+        .decoration {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            opacity: 0.2;
+            display: none;
+        }
+
+        .decoration-1 {
+            top: 15px;
+            left: 15px;
+            transform: rotate(-30deg);
+        }
+
+        .decoration-2 {
+            bottom: 15px;
+            right: 15px;
+            transform: rotate(30deg);
+        }
+
+        .photo-section {
+            margin: 20px 0;
+            text-align: center;
+            z-index: 10;
+            width: 100%;
+        }
+
+        .photo-frame {
+            width: 220px;
+            height: 220px;
+            margin: 0 auto;
+            border: 8px solid #fdd835;
+            border-radius: 8px;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .photo-placeholder {
+            color: #9e9e9e;
+            text-align: center;
+            padding: 15px;
+            cursor: pointer;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .photo-instruction {
+            margin-top: 8px;
+            color: #f57f17;
+            font-size: 0.85rem;
+            text-align: center;
+            padding: 0 10px;
+        }
+
+        .falling-flower {
+            position: absolute;
+            top: -50px;
+            width: 25px;
+            height: 25px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="%23FDD835"/><circle cx="12" cy="5" r="2" fill="%23FBC02D"/><circle cx="17" cy="8" r="2" fill="%23FBC02D"/><circle cx="19" cy="15" r="2" fill="%23FBC02D"/><circle cx="15" cy="20" r="2" fill="%23FBC02D"/><circle cx="8" cy="19" r="2" fill="%23FBC02D"/><circle cx="5" cy="12" r="2" fill="%23FBC02D"/></svg>') center/contain no-repeat;
+            animation: fall linear forwards;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .music-player {
+            margin-top: 15px;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 8px 15px;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+            max-width: 100%;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .music-player p {
+            margin-right: 12px;
+            color: #5d4037;
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-align: center;
+            margin-bottom: 5px;
+        }
+
+        .music-controls {
+            display: flex;
+        }
+
+        .music-controls button {
+            background: #fdd835;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .music-controls button:hover {
+            background: #fbc02d;
+            transform: scale(1.1);
+        }
+
+        .music-controls svg {
+            width: 18px;
+            height: 18px;
+            fill: #fff;
+        }
+
+        footer {
+            margin-top: 20px;
+            text-align: center;
+            color: #f57f17;
+            padding: 15px;
+            z-index: 10;
+            width: 100%;
+            font-size: 0.9rem;
+        }
+
+        /* Media queries para diferentes tamaños de pantalla */
+        @media (min-width: 768px) {
+            h1 {
+                font-size: 3rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .flower-bouquet {
+                width: 300px;
+                height: 400px;
+            }
+            
+            .photo-frame {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .letter-content {
+                padding: 40px;
+            }
+            
+            .decoration {
+                display: block;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .flower-bouquet {
+                width: 200px;
+                height: 280px;
+            }
+            
+            .photo-frame {
+                width: 180px;
+                height: 180px;
+            }
+            
+            .letter-icon {
+                width: 45px;
+                height: 45px;
+                top: 10px;
+                right: 10px;
+            }
+            
+            .letter-icon svg {
+                width: 25px;
+                height: 25px;
+            }
+            
+            .music-player {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .music-player p {
+                margin-right: 0;
+            }
+        }
+
+        /* Para dispositivos muy pequeños */
+        @media (max-width: 320px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .flower-bouquet {
+                width: 180px;
+                height: 240px;
+            }
+            
+            .photo-frame {
+                width: 160px;
+                height: 160px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Flores Amarillas</h1>
+        <p class="subtitle">Para la mujer más bonita del mundo</p>
+    </div>
+
+    <div class="flower-bouquet"></div>
+
+    <div class="photo-section">
+        <div class="photo-frame">
+            <div class="photo-placeholder">
+                <i class="fas fa-camera fa-2x" style="color: #fdd835;"></i>
+                <p>Haz clic para agregar una foto especial</p>
+            </div>
+        </div>
+        <p class="photo-instruction">Haz clic en el marco para subir una foto</p>
+        <input type="file" id="photo-upload" accept="image/*" style="display: none;">
+    </div>
+
+    <div class="music-player">
+        <p>Música: Flores Amarillas - FTango</p>
+        <div class="music-controls">
+            <button id="play-btn">
+                <svg viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"></path>
+                </svg>
+            </button>
+            <button id="pause-btn" style="display: none;">
+                <svg viewBox="0 0 24 24">
+                    <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="letter-icon">
+        <svg viewBox="0 0 24 24">
+            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8l8 5 8-5v10zm-8-7L4 6h16l-8 5z"></path>
+        </svg>
+    </div>
+
+    <div class="letter-modal">
+        <div class="letter-content">
+            <span class="close-btn">&times;</span>
+            <div class="decoration decoration-1">🌼</div>
+            <div class="decoration decoration-2">🌼</div>
+            <div class="letter-text">
+                <p>Querida mujer bonita,</p>
+                <br>
+                <p>Hoy quiero dedicarte estas flores amarillas, símbolo de amistad, alegría y la luz que llevas contigo cada día. Cada pétalo representa una razón por la que el mundo es mejor contigo en él.</p>
+                <br>
+                <p>Eres una persona increíble, llena de fuerza, belleza y bondad. Tu sonrisa ilumina los días grises y tu corazón温暖 como el sol de la mañana.</p>
+                <br>
+                <p>Que estas flores te recuerden lo especial que eres y lo mucho que brillas, incluso en los días más oscuros. Mereces toda la felicidad del universo y mucho más.</p>
+                <br>
+                <p>Nunca olvides tu valor, tu fuerza y la belleza que resides dentro de ti. El mundo es un lienzo y tú eres la artista que pinta con colores de alegría y esperanza.</p>
+                <br>
+                <p>Con cariño,<br><span class="signature">Alguien que te admira</span></p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Hecho con ❤️ para ti</p>
+    </footer>
+
+    <audio id="background-music" loop>
+        <source src="imagenes/Wiliam Luna Búscame en tu soledad 💔😢 (audio original) Huaynos andinos del Perú 🇵🇪.mp3" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+    </audio>
+
+    <script>
+        // Crear flores que caen
+        function createFlower() {
+            const flower = document.createElement('div');
+            flower.classList.add('falling-flower');
+            
+            // Posición aleatoria
+            flower.style.left = Math.random() * 100 + 'vw';
+            
+            // Tamaño aleatorio
+            const size = Math.random() * 15 + 15;
+            flower.style.width = size + 'px';
+            flower.style.height = size + 'px';
+            
+            // Velocidad aleatoria
+            const duration = Math.random() * 5 + 5;
+            flower.style.animationDuration = duration + 's';
+            
+            document.body.appendChild(flower);
+            
+            // Eliminar la flor después de que termine la animación
+            setTimeout(() => {
+                flower.remove();
+            }, duration * 1000);
+        }
+        
+        // Crear flores continuamente
+        setInterval(createFlower, 400);
+        
+        // Crear flores al hacer clic/tocar
+        document.body.addEventListener('click', (e) => {
+            // No crear flores si se hace clic en elementos interactivos
+            if (e.target.closest('.letter-icon') || 
+                e.target.closest('.letter-modal') || 
+                e.target.closest('.music-controls') ||
+                e.target.closest('#photo-upload')) {
+                return;
+            }
+            
+            for (let i = 0; i < 3; i++) {
+                setTimeout(() => {
+                    const flower = document.createElement('div');
+                    flower.classList.add('falling-flower');
+                    
+                    // Posición donde se hizo clic
+                    flower.style.left = e.clientX + (Math.random() * 80 - 40) + 'px';
+                    flower.style.top = (e.clientY - 20) + 'px';
+                    
+                    // Tamaño aleatorio
+                    const size = Math.random() * 20 + 10;
+                    flower.style.width = size + 'px';
+                    flower.style.height = size + 'px';
+                    
+                    // Velocidad aleatoria
+                    const duration = Math.random() * 3 + 2;
+                    flower.style.animationDuration = duration + 's';
+                    
+                    document.body.appendChild(flower);
+                    
+                    // Eliminar la flor después de que termine la animación
+                    setTimeout(() => {
+                        flower.remove();
+                    }, duration * 1000);
+                }, i * 100);
+            }
+        });
+        
+        // Funcionalidad de la carta
+        const letterIcon = document.querySelector('.letter-icon');
+        const letterModal = document.querySelector('.letter-modal');
+        const closeBtn = document.querySelector('.close-btn');
+        
+        letterIcon.addEventListener('click', () => {
+            letterModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        });
+        
+        closeBtn.addEventListener('click', () => {
+            letterModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+        
+        letterModal.addEventListener('click', (e) => {
+            if (e.target === letterModal) {
+                letterModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Funcionalidad de música
+        const audio = document.getElementById('background-music');
+        const playBtn = document.getElementById('play-btn');
+        const pauseBtn = document.getElementById('pause-btn');
+        
+        // Reproducir automáticamente (con interacción del usuario)
+        document.body.addEventListener('click', function initAudio() {
+            if (audio.paused) {
+                audio.play().catch(e => console.log("La reproducción automática falló: ", e));
+            }
+            document.body.removeEventListener('click', initAudio);
+        }, { once: true });
+        
+        playBtn.addEventListener('click', () => {
+            audio.play();
+            playBtn.style.display = 'none';
+            pauseBtn.style.display = 'flex';
+        });
+        
+        pauseBtn.addEventListener('click', () => {
+            audio.pause();
+            pauseBtn.style.display = 'none';
+            playBtn.style.display = 'flex';
+        });
+        
+        audio.addEventListener('play', () => {
+            playBtn.style.display = 'none';
+            pauseBtn.style.display = 'flex';
+        });
+        
+        audio.addEventListener('pause', () => {
+            pauseBtn.style.display = 'none';
+            playBtn.style.display = 'flex';
+        });
+        
+        // Funcionalidad para subir foto
+        const photoFrame = document.querySelector('.photo-frame');
+        const photoUpload = document.getElementById('photo-upload');
+        const photoPlaceholder = document.querySelector('.photo-placeholder');
+        
+        photoFrame.addEventListener('click', () => {
+            photoUpload.click();
+        });
+        
+        photoUpload.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files[0]) {
+                const reader = new FileReader();
+                
+                reader.onload = function(event) {
+                    photoPlaceholder.innerHTML = '';
+                    const img = document.createElement('img');
+                    img.src = event.target.result;
+                    img.style.width = '100%';
+                    img.style.height = '100%';
+                    img.style.objectFit = 'cover';
+                    photoPlaceholder.appendChild(img);
+                }
+                
+                reader.readAsDataURL(e.target.files[0]);
+            }
+        });
+
+        // Prevenir zoom en doble tap en dispositivos móviles
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function (event) {
+            const now = (new Date()).getTime();
+            if (now - lastTouchEnd <= 300) {
+                event.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+    </script>
+</body>
+</html>
